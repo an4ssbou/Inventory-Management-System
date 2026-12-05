@@ -33,7 +33,7 @@ const UserSchema = new Schema(
         },
         Role:{
             type: String,
-            enum: ["Admin","Equipe Système","Equipe Maintenance","Equipe Réseaux"]
+            enum: ["Admin","Equipe Système","Equipe Maintenance","Equipe Réseaux","Démo"]
         }
     },
     { timestamps: true }

@@ -6,7 +6,8 @@ const { searchSchema, userCreateSchema, userUpdateSchema, validate } = require('
 
 const isAdminUser = async (userId) => {
   const user = await User.findById(userId).select('Role');
-  return user?.Role === 'Admin';
+  // Utilisé en lecture (GetUser) : le compte Démo lit comme un administrateur.
+  return user?.Role === 'Admin' || user?.Role === 'Démo';
 };
 
 const CreateUser = async (req, res) => {

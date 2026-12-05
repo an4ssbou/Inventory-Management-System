@@ -66,7 +66,7 @@ const Component = () => {
             <NavLink to="/" className={navLinkClass}>Accueil</NavLink>
             <NavLink to="/material" className={navLinkClass}>Matériel</NavLink>
             <NavLink to="/requests" className={navLinkClass}>Mes demandes</NavLink>
-            {user.Role === 'Admin' && <NavLink to="/dashboard/users" className={navLinkClass}>Dashboard</NavLink>}
+            {['Admin', 'Démo'].includes(user.Role) && <NavLink to="/dashboard/users" className={navLinkClass}>Dashboard</NavLink>}
           </div>
         )}
 
@@ -79,7 +79,7 @@ const Component = () => {
               <FiUser className="text-teal-700" />
               <div className="max-w-[170px] leading-tight">
                 <p className="truncate text-sm font-bold text-slate-900 dark:text-white">{user.nom} {user.prénom}</p>
-                <p className="truncate text-xs text-slate-500">{user.Role}</p>
+                <p className="truncate text-xs text-slate-500">{user.Role === 'Démo' ? 'Démo · lecture seule' : user.Role}</p>
               </div>
               <button type="button" onClick={handleLogout} className="rounded-md p-2 text-slate-500 hover:bg-red-50 hover:text-red-700" aria-label="Se déconnecter">
                 <FiLogOut />
@@ -100,7 +100,7 @@ const Component = () => {
             <NavLink to="/" className={navLinkClass} onClick={() => setOpen(false)}>Accueil</NavLink>
             <NavLink to="/material" className={navLinkClass} onClick={() => setOpen(false)}>Matériel</NavLink>
             <NavLink to="/requests" className={navLinkClass} onClick={() => setOpen(false)}>Mes demandes</NavLink>
-            {user.Role === 'Admin' && <NavLink to="/dashboard/users" className={navLinkClass} onClick={() => setOpen(false)}><FiGrid className="inline" /> Dashboard</NavLink>}
+            {['Admin', 'Démo'].includes(user.Role) && <NavLink to="/dashboard/users" className={navLinkClass} onClick={() => setOpen(false)}><FiGrid className="inline" /> Dashboard</NavLink>}
             <button type="button" onClick={handleLogout} className="flex items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-bold text-red-700 hover:bg-red-50">
               <FiLogOut /> Se déconnecter
             </button>

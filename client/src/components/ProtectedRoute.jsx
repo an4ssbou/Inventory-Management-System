@@ -28,7 +28,7 @@ const ProtectedRoute = ({ requireAdmin = false }) => {
         const response = await api.get(`/user/${decoded.id}`, authHeaders(token));
         if (!active) return;
 
-        if (response.data?.user?.Role === 'Admin') {
+        if (['Admin', 'Démo'].includes(response.data?.user?.Role)) {
           setStatus('allowed');
         } else {
           setStatus('forbidden');

@@ -88,6 +88,14 @@ const Login = () => {
                 {isSubmitting ? 'Connexion...' : 'Se connecter'}
               </button>
             </form>
+            {import.meta.env.VITE_DEMO_EMAIL && import.meta.env.VITE_DEMO_PASSWORD && (
+              <div className="mt-6 rounded-lg border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900">
+                <p className="font-semibold">Compte de démonstration (lecture seule)</p>
+                <p className="mt-1">E-mail : <code>{import.meta.env.VITE_DEMO_EMAIL}</code></p>
+                <p>Mot de passe : <code>{import.meta.env.VITE_DEMO_PASSWORD}</code></p>
+                <p className="mt-2 text-teal-800">Les écrans administrateur sont visibles ; les modifications sont désactivées. Données fictives.</p>
+              </div>
+            )}
           </div>
         </div>
         <ToastContainer position="bottom-right" autoClose={4000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover theme="light" />

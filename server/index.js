@@ -10,6 +10,7 @@ const userRoutes = require('./Routes/UserRoutes');
 const materialRoutes = require('./Routes/MaterialRoutes');
 const requestRoutes = require('./Routes/RequestRoutes');
 const authRoutes = require('./Routes/AuthentificationRoutes');
+const { rejectDemoWrites } = require('./Middlewares/rejectDemoWrites');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -67,6 +68,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/login', loginLimiter);
+app.use('/api', rejectDemoWrites);
 app.use('/api', userRoutes);
 app.use('/api', materialRoutes);
 app.use('/api', requestRoutes);

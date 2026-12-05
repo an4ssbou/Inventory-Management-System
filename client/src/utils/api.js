@@ -29,3 +29,14 @@ export const isAuthError = (error) => {
     'Forbidden: Invalid Token',
   ].includes(message);
 };
+
+// Compte de démonstration : le serveur refuse les écritures (code DEMO_READ_ONLY).
+// On prévient l'utilisateur au lieu de laisser l'action échouer en silence.
+const demoReadOnlyNotice = (error) => {
+  if (error?.response?.data?.code === 'DEMO_READ_ONLY') {
+    window.alert(error.response.data.message);
+  }
+  return Promise.reject(error);
+};
+axios.interceptors.response.use((response) => response, demoReadOnlyNotice);
+api.interceptors.response.use((response) => response, demoReadOnlyNotice);
