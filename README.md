@@ -4,6 +4,8 @@ Application web de gestion du matériel informatique d'un service hospitalier : 
 
 > Je l'ai réalisée seul pendant mon stage de mai-juin 2024 au CHU Mohammed VI d'Oujda, de la conception UML au développement. Le code a été publié sur GitHub en juin 2026, d'où un historique court.
 
+**Démo en ligne :** https://inventory-portfolio-demo.onrender.com — données fictives ; les comptes d'essai (équipe et administration) sont affichés sur la page de connexion. Hébergement gratuit : le premier chargement peut prendre jusqu'à une minute.
+
 ![Tableau de bord, vu avec le compte de démonstration en lecture seule (données fictives)](.github/capture-tableau-de-bord.png)
 
 ## Fonctionnalités
@@ -12,7 +14,7 @@ Application web de gestion du matériel informatique d'un service hospitalier : 
 - Catalogue du matériel avec état de disponibilité.
 - Demande de prêt → validation ou refus par l'administrateur → mise à jour de l'état du matériel → e-mail à l'utilisateur.
 - Export CSV des demandes.
-- Compte de démonstration en lecture seule (rôle `Démo`) : il voit le tableau de bord, toute écriture est refusée par l'API (403).
+- Mode démonstration public (branche `portfolio-demo`) : base séparée et fictive, demandes remises à zéro au redémarrage, suppressions, comptes, fichiers et e-mails bloqués par l'API (403).
 - Sécurité de base : Helmet, CORS restreint, validation Zod, limitation des tentatives de connexion.
 
 ## Stack
